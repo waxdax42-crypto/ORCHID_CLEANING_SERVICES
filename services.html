@@ -27,7 +27,7 @@
   </nav>
 </header>
 <section class="service">
-<h2>SERVICES</h2>
+<h2>BOOK A SERVICE</h2>
 <div class="service-grid">
 <div class="card"><h3>HOSPITALITY</h3>
 <p>Clean isn't just a checklist in hospitality—it's your reputation. From fast check-out turnovers to deep-sanitized lounges, we help properties deliver calm, crisp spaces every single day. </p>
@@ -43,22 +43,47 @@
 </div>
   </div>
 </section>
-<section class="more-about">
-  Select your location so we know the right place to clean...
+
+<div class="booking">
+  <h2>BOOK NOW</h2>
+<div class="field">
+  <label for="phone">NAME</label>
+  <input type="text" id="service-select" placeholder="John Doe"></br>
   
-<section class="tracker-section">
+  <label for="phone">PHONE</label>
+  <input type="phone" id="service-select" placeholder="+254X XXX XXX XXX"></br>
+  
+  <label for="service-select">SERVICE</label>
+  <select id="service-select" name="service" required>
+    <option value="" disabled selected>Select a Service</option>
+    <option value="checks">Hospitality</option>
+    <option value="cleanup">Residential Cleaning</option>
+    <option value="upgrades">Commercial Cleaning</option>
+    <option value="upgrades">Specialized Cleaning</option>
+  </select></br>
+  
+  <label for="date">DATE</label>
+  <input type="date" ></br>
+  
+<label for="location">LOCATION</label>
+  <input type="location" placeholder="Tap from the map...">
+</div>
+  
+</div>
+
+  <section class="tracker-section">
   <div class="tracker-card">
     <div id="tracker-map" aria-label="Live tracking map"></div>
     <p id="tracker-status" class="tracker-status">Waiting for GPS signal...</p>
   </div>
 </section>
 
+
 <script
   async
   src="https://googleapis.com">
 </script>
 
-  </section>
 
 
 
