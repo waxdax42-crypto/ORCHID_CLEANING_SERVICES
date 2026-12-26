@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="test.css">
+<header class="site-header">
+  <a href="/" class="brand">PureLeaf Clean</a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="primary-nav"
+    aria-label="Toggle menu"
+  >
+    Menu
+  </button>
+
+  <nav id="primary-nav" class="site-nav" aria-label="Primary">
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#quote" class="nav-cta">Book Now</a>
+  </nav>
+</header>
+<script>
+const toggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("#primary-nav");
+
+toggle.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("is-open");
+  toggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+/* Close mobile menu after tapping a section link */
+nav.addEventListener("click", (event) => {
+  if (event.target.closest("a")) {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+});
+</script>
