@@ -49,3 +49,40 @@ async function initTrackerMap() {
 
 window.initTrackerMap = initTrackerMap;
 
+const locationInput = document.querySelector("#location-field");
+const detectBtn = document.querySelector("#detect-location");
+const statusText = document.querySelector("#location-status");
+
+function fillLocation() {
+  if (!navigator.geolocation) {
+    statusText.textContent = "Geolocation is not supported in this browser.";
+    return;
+  }
+
+  detectBtn.disabled = true;
+  statusText.textContent = "Getting location...";
+
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      const lat = coords.latitude.toFixed(6);
+      const lng = coords.longitude.toFixed(6);
+      locationInput.value = `${lat}, ${lng}`;
+      statusText.textContent = `Accuracy: ~${Math.round(coords.accuracy)}m`;
+      detectBtn.disabled = false;
+    },
+    (err) => {
+      const messages = {
+        1: "Permission denied. Allow location access or type it manually.",
+        2: "Location unavailable right now. Try again outdoors.",
+        3: "Timed out waiting for GPS. Try again.",
+      };
+      statusText.textContent = messages[err.code] || "Could not read location.";
+      locationInput.readOnly = false;
+      detectBtn.disabled = false;
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+  );
+}
+
+detectBtn.addEventListener("click", fillLocation);
+

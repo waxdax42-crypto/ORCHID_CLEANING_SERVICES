@@ -56,27 +56,32 @@
   <label for="service-select">SERVICE</label>
   <select id="service-select" name="service" required>
     <option value="" disabled selected>Select a Service</option>
-    <option value="checks">Hospitality</option>
-    <option value="cleanup">Residential Cleaning</option>
-    <option value="upgrades">Commercial Cleaning</option>
-    <option value="upgrades">Specialized Cleaning</option>
+    <option value="hospitality">Hospitality</option>
+    <option value="residence">Residential Cleaning</option>
+    <option value="commercial">Commercial Cleaning</option>
+    <option value="special">Specialized Cleaning</option>
   </select></br>
   
   <label for="date">DATE</label>
   <input type="date" ></br>
   
 <label for="location">LOCATION</label>
-  <input type="location" placeholder="Tap from the map...">
+  <input 
+  id="location"
+  type="text"
+  placeholder="Tap below to detect location..."
+  readonly
+  required
+  />
+  <button type="button" id="detect-location" class="location-btn">
+      USE MY LOCATION
+    </button>
+  </div>
+  <small id="location-status" class="location-status"></small>
 </div>
   
 </div>
 
-  <section class="tracker-section">
-  <div class="tracker-card">
-    <div id="tracker-map" aria-label="Live tracking map"></div>
-    <p id="tracker-status" class="tracker-status">Waiting for GPS signal...</p>
-  </div>
-</section>
 
 
 <script
