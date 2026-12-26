@@ -49,40 +49,52 @@ async function initTrackerMap() {
 
 window.initTrackerMap = initTrackerMap;
 
-const locationInput = document.querySelector("#location-field");
-const detectBtn = document.querySelector("#detect-location");
+
+const locationInput = document.querySelector("#location-input");
+const locateBtn = document.querySelector("#locate-btn");
 const statusText = document.querySelector("#location-status");
 
-function fillLocation() {
+function handleSuccess({ coords }) {
+  const lat = coords.latitude.toFixed(6);
+  const lng = coords.longitude.toFixed(6);
+  locationInput.value = `${lat}, ${lng}`;
+  statusText.textContent = `Accurate to ~${Math.round(coords.accuracy)} m`;
+  locateBtn.disabled = false;
+}
+
+function handleError(error) {
+  const messages = {
+    1: "Blocked by browser or screen overlay. Close floating bubbles/apps and retry.",
+    2: "Location unavailable. Turn on device Location/Wi-Fi or type it manually.",
+    3: "Timed out. Type your landmark or retry."
+  };
+  statusText.textContent = messages[error.code] || "Could not get location.";
+  locateBtn.disabled = false;
+}
+
+locateBtn.addEventListener("click", () => {
   if (!navigator.geolocation) {
-    statusText.textContent = "Geolocation is not supported in this browser.";
+    statusText.textContent = "Geolocation is not supported here. Type it manually.";
     return;
   }
 
-  detectBtn.disabled = true;
-  statusText.textContent = "Getting location...";
+  locateBtn.disabled = true;
+  statusText.textContent = "Finding location...";
 
   navigator.geolocation.getCurrentPosition(
-    ({ coords }) => {
-      const lat = coords.latitude.toFixed(6);
-      const lng = coords.longitude.toFixed(6);
-      locationInput.value = `${lat}, ${lng}`;
-      statusText.textContent = `Accuracy: ~${Math.round(coords.accuracy)}m`;
-      detectBtn.disabled = false;
-    },
+    handleSuccess,
     (err) => {
-      const messages = {
-        1: "Permission denied. Allow location access or type it manually.",
-        2: "Location unavailable right now. Try again outdoors.",
-        3: "Timed out waiting for GPS. Try again.",
-      };
-      statusText.textContent = messages[err.code] || "Could not read location.";
-      locationInput.readOnly = false;
-      detectBtn.disabled = false;
+      if (err.code === 3 || err.code === 2) {
+        navigator.geolocation.getCurrentPosition(
+          handleSuccess,
+          handleError,
+          { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
+        );
+      } else {
+        handleError(err);
+      }
     },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
   );
-}
-
-detectBtn.addEventListener("click", fillLocation);
+});
 
