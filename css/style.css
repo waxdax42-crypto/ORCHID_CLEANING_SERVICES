@@ -125,7 +125,7 @@ body {
   margin-bottom: 5px;
   position: relative;
   border-radius: 15px;
-  background: var(--glass-border);
+  background: var(--glass-bg);
   backdrop-filter: blur(20px);
   color: var(--brand-green);
   box-shadow: var(--box-shadow);
