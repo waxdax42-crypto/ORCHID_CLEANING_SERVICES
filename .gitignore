@@ -1,0 +1,6 @@
+node_modules/
+orchid.db
+orchid.db-journal
+orchid.db-wal
+.env
+
