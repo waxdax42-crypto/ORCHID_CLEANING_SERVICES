@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'MinecraftWeb';
+  src: url('Monocraft.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --glass-border: rgba(123, 231, 231, 0.73);
   --border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -11,6 +19,10 @@
   --brand-button: rgba(0,20,50,0.33);
   --box-shadow:  0 8px 24px rgba(0, 0, 0, 0.45),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --font-geometric: "Futura", "Avenir Next", "Century Gothic", "URW Gothic",
+    "Trebuchet MS", system-ui, sans-serif;
+    --font-humanist: "Optima", "Candara", "DejaVu Sans", "Liberation Sans",
+    system-ui, sans-serif;
 
 }
 
@@ -25,7 +37,12 @@
 
 body {
   color: black;
+  /*font-family: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, system-ui, sans-serif;*/
+  -webkit-font-smoothing: antialiased;
   background: rgba(46, 171, 54, 0.25);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 .site-header {
   position: sticky;
@@ -35,7 +52,7 @@ body {
   align-items: center;
   border-radius: 10px;
   justify-content: space-between;
-  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  padding: 0.5rem clamp(1rem, 4vw, 2.5rem);
   background: var(--glass-bg);
   border-bottom: 1px solid var(--glass-border);
   backdrop-filter: blur(12px);
@@ -99,6 +116,76 @@ body {
   
 }
 
+
+/*Homepage is here*/
+.logo-name {
+  text-align: center;
+  padding-bottom: 8px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  position: relative;
+  border-radius: 15px;
+  background: var(--glass-border);
+  backdrop-filter: blur(20px);
+  color: var(--brand-green);
+  box-shadow: var(--box-shadow);
+}
+
+h1 {
+  margin-bottom: 0px;
+}
+
+small {
+font-size: 15px;
+}
+
+a {
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+  margin-top: 10px;
+}
+.auth-submit { 
+  margin-top: 20px;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.auth-card {
+  max-width: 500px;
+  margin: 30px 8px 5px 8px;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: var(--box-shadow);
+  background: var(--brand-green);
+}
+
+
+.auth-form {
+  scroll-margin-top: 5rem;
+}
+
+.form-register {
+  display: none;
+}
+
+#register:target {
+  display: block;
+}
+
+#register:target ~ .form-login {
+  display: none;
+}
+
+
+
+
+
+
+/*services page starts here*/
 .service {
   padding: 1rem;
   background: var(--brand-green);
@@ -148,13 +235,16 @@ p {
   width: auto;
   border-radius: 12px;
   margin-bottom: 5px;
-  padding: 5px 5px 5px 9px;
+  margin-top: 5px;
+  padding: 8px 9px 9px 14px;
   box-shadow: var(--box-shadow);
   background: var(--brand-green);
 }
 
+::placeholder {
+  color: #d8aeae45;
+}
 
-/*dropdown and booking*/
 .field {
   display: flex;
   flex-direction: column;
@@ -163,10 +253,10 @@ p {
 }
 
 .field select, input {
-  min-height: 2.75rem;
+  min-height: 2rem;
   padding: 0.6rem 0.9rem;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.46);
   color: #fff;
   font: inherit;
   border-top: var(--border-top-glass);
@@ -178,6 +268,10 @@ p {
   cursor: pointer;
 }
 
+label {
+  margin-bottom: -1px;
+  margin-top: 5px;
+}
 
 .field select:focus, input:focus {
   border: none;
@@ -185,16 +279,15 @@ p {
   outline-offset: 2px;
 }
 
-/* Solid background so opened dropdown items stay readable */
 .field option {
   background: var(--brand-black);
   color: #fff;
 }
 
-.location-btn {
+.submit-btn, .auth-submit {
   min-height: 2.75rem;
-  width: 50%;
-  margin-left: 25%;
+  width: 100%;
+  margin-bottom: 3px;
   padding: 0.6rem 0.9rem;
   border-radius: 10px;
   border-top: var(--border-top-glass);
@@ -207,16 +300,85 @@ p {
   transition: 0.3s ease;
 }
 
+.location-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+
+.locate-btn {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 2.15rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 7px;
+  background: var(--brand-button);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  border-top: var(--border-top-glass);
+  border-right: var(--border-right-glass);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+.locate-btn {
+  position: absolute;
+  right: 0.35rem;
+  top: 50%;
+}
+
+.locate-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .location-status {
   color: rgba(255, 255, 255, 0.75);
   font-size: 0.8rem;
 }
 
 
+.footer {
+  margin-top: auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem);
+  border-radius: 8px;
+  background: var(--brand-green);
+  color: #fff;
+  border-top: var(--border-top-glass);
+  border-right: var(--border-right-glass);
+  box-shadow:
+    0 -8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
 
+span {
+  color: rgba(50,50,255,0.9);
+}
 
+.dr-boot {
+  font-family: 'MinecraftWeb', monospace;
+  font-size: 200%;
+  font-weight: thick;
+  font-smooth: never;
+  text-shadow: 2px 1px 0px grey;
+  color: white;
+}
 
 @media (min-width:800px ) {
+.logo-name {
+  display: none;
+}
+
+.auth-card {
+  align-self: center;
+  min-width: 30%;
+}
 
 .booking {
   position: relative;
@@ -225,8 +387,8 @@ p {
 
 }
 
-.location-btn:hover {
-  background: var(--brand-green);
+.location-btn:hover,.submit-btn:hover {
+  background: var(--brand-black);
 }
 
 }

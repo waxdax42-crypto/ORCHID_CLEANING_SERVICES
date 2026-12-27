@@ -1,38 +1,45 @@
+
+
 <link rel="stylesheet" href="test.css">
 <header class="site-header">
   <a href="/" class="brand">PureLeaf Clean</a>
 
-  <button
-    class="menu-toggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="primary-nav"
-    aria-label="Toggle menu"
-  >
-    Menu
-  </button>
 
-  <nav id="primary-nav" class="site-nav" aria-label="Primary">
-    <a href="#services" class="nav-link">Services</a>
-    <a href="#pricing" class="nav-link">Pricing</a>
-    <a href="#about" class="nav-link">About</a>
-    <a href="#quote" class="nav-cta">Book Now</a>
-  </nav>
-</header>
-<script>
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector("#primary-nav");
+ <section class="auth-card">
+  <input type="radio" name="auth-mode" id="tab-login" class="auth-radio" checked />
+  <input type="radio" name="auth-mode" id="tab-register" class="auth-radio" />
 
-toggle.addEventListener("click", () => {
-  const isOpen = nav.classList.toggle("is-open");
-  toggle.setAttribute("aria-expanded", String(isOpen));
-});
+  <div class="auth-tabs">
+    <label for="tab-login" class="auth-tab">Login</label>
+    <label for="tab-register" class="auth-tab">Register</label>
+  </div>
 
-/* Close mobile menu after tapping a section link */
-nav.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    nav.classList.remove("is-open");
-    toggle.setAttribute("aria-expanded", "false");
-  }
-});
-</script>
+  <form class="auth-form form-login" action="/login" method="post">
+    <div class="field">
+      <label for="login-email">Email</label>
+      <input id="login-email" name="email" type="email" placeholder="you@example.com" required />
+    </div>
+    <div class="field">
+      <label for="login-pass">Password</label>
+      <input id="login-pass" name="password" type="password" placeholder="Password" required />
+    </div>
+    <button type="submit" class="auth-submit">Sign in</button>
+  </form>
+
+  <form class="auth-form form-register" action="/register" method="post">
+    <div class="field">
+      <label for="reg-name">Full name</label>
+      <input id="reg-name" name="name" type="text" placeholder="Your name" required />
+    </div>
+    <div class="field">
+      <label for="reg-email">Email</label>
+      <input id="reg-email" name="email" type="email" placeholder="you@example.com" required />
+    </div>
+    <div class="field">
+      <label for="reg-pass">Password</label>
+      <input id="reg-pass" name="password" type="password" minlength="8" placeholder="At least 8 characters" required />
+    </div>
+    <button type="submit" class="auth-submit">Create account</button>
+  </form>
+</section>
+

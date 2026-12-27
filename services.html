@@ -23,11 +23,54 @@
   <nav id="primary-nav" class="site-nav" aria-label="Primary">
     <a href="index.html" class="nav-link">Home</a>
     <a href="#about" class="nav-link">About</a>
-    <a href="service.html" class="nav-link">Services</a>
+    <a href="services.html" class="nav-link">Services</a>
   </nav>
 </header>
+
+<div class="booking">
+  <h2>BOOK YOUR SLOT</h2>
+<div class="field">
+  <label for="name">NAME / COMPANY</label>
+  <input type="text" id="service-select" placeholder="John Doe" required></br>
+  
+  <label for="phone">PHONE</label>
+  <input type="phone" id="service-select" placeholder="+254X XXX XXX XXX" required></br>
+  
+  <label for="service-select">SERVICE</label>
+  <select id="service-select" name="service" required>
+    <option value="" disabled selected>Select a Service</option>
+    <option value="hospitality">Hospitality</option>
+    <option value="residence">Residential Cleaning</option>
+    <option value="commercial">Commercial Cleaning</option>
+    <option value="special">Specialized Cleaning</option>
+  </select></br>
+  
+  <label for="date">DATE</label>
+  <input type="date" required></br>
+  
+  <label for="location-input">Your location</label>
+  <div class="location-row">
+    <input
+      id="location-input"
+      name="location"
+      type="text"
+      placeholder="Type landmark or tap..."
+      required
+    />
+    <button type="button" id="locate-btn" class="locate-btn">
+      Use location
+    </button>
+  </div>
+    <button type="submit" id="submit" class="submit-btn">SUBMIT BOOKING </button>
+  </div>
+  <small id="location-status" class="location-status"></small>
+</div>
+  
+</div>
+
+
 <section class="service">
-<h2>BOOK A SERVICE</h2>
+<h2>SERVICES</h2>
 <div class="service-grid">
 <div class="card"><h3>HOSPITALITY</h3>
 <p>Cleanliness protects your guest reputation. From fast check-out turnovers to deep-sanitized lounges, we help your property deliver calm, crisp spaces every single day. </p>
@@ -44,43 +87,11 @@
   </div>
 </section>
 
-<div class="booking">
-  <h2>BOOK NOW</h2>
-<div class="field">
-  <label for="phone">NAME</label>
-  <input type="text" id="service-select" placeholder="John Doe"></br>
-  
-  <label for="phone">PHONE</label>
-  <input type="phone" id="service-select" placeholder="+254X XXX XXX XXX"></br>
-  
-  <label for="service-select">SERVICE</label>
-  <select id="service-select" name="service" required>
-    <option value="" disabled selected>Select a Service</option>
-    <option value="hospitality">Hospitality</option>
-    <option value="residence">Residential Cleaning</option>
-    <option value="commercial">Commercial Cleaning</option>
-    <option value="special">Specialized Cleaning</option>
-  </select></br>
-  
-  <label for="date">DATE</label>
-  <input type="date" ></br>
-  
-<label for="location">LOCATION</label>
-  <input 
-  id="location"
-  type="text"
-  placeholder="Tap below to detect location..."
-  readonly
-  required
-  />
-  <button type="button" id="detect-location" class="location-btn">
-      USE MY LOCATION
-    </button>
-  </div>
-  <small id="location-status" class="location-status"></small>
-</div>
-  
-</div>
+
+
+
+
+
 
 
 
