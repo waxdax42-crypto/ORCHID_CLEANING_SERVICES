@@ -155,7 +155,6 @@ a {
 }
 
 .auth-card {
-  align-self: center;
   max-width: 500px;
   margin: 30px 8px 5px 8px;
   padding: 15px;
@@ -411,6 +410,13 @@ span {
     border-bottom: none;
     backdrop-filter: none;
   }
+
+
+.auth-card {
+  align-self: center;
+  min-width: 30%;
+}
+
 
 .service {
   max-width: 50%;
